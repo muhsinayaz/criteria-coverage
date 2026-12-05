@@ -1,0 +1,34 @@
+{
+  "name": "criteria-coverage",
+  "version": "0.1.0",
+  "description": "Trace acceptance criteria to Playwright tests and report which criteria are covered, failing or untested.",
+  "keywords": ["playwright", "reporter", "acceptance-criteria", "traceability", "requirements", "coverage", "uat", "business-analysis"],
+  "license": "MIT",
+  "author": "Muhsin Ayaz",
+  "repository": { "type": "git", "url": "git+https://github.com/muhsinayaz/criteria-coverage.git" },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./reporter": { "types": "./dist/reporter.d.ts", "default": "./dist/reporter.js" },
+    "./package.json": "./package.json"
+  },
+  "bin": { "criteria-coverage": "./dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "workspaces": ["examples/*"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "demo": "npm run build && npm test --workspace examples/approval-workflow",
+    "prepublishOnly": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "peerDependencies": { "@playwright/test": ">=1.42.0" },
+  "peerDependenciesMeta": { "@playwright/test": { "optional": true } },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

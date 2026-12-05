@@ -1,0 +1,13 @@
+{
+  "name": "approval-workflow-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "criteria-coverage": "file:../.."
+  }
+}
