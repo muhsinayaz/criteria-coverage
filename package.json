@@ -20,6 +20,7 @@
   "workspaces": ["examples/*"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
     "test": "npm run build && node --test \"test/*.test.mjs\"",
     "demo": "npm run build && npm test --workspace examples/approval-workflow",
     "prepublishOnly": "npm run build && node --test \"test/*.test.mjs\""

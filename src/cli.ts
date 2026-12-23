@@ -48,6 +48,12 @@ function main(): number {
     return 2;
   }
 
+  const minCoverage = values['min-coverage'] === undefined ? undefined : Number(values['min-coverage']);
+  if (minCoverage !== undefined && !(minCoverage >= 0 && minCoverage <= 100)) {
+    process.stderr.write(`--min-coverage must be a number from 0 to 100: ${values['min-coverage']}\n`);
+    return 2;
+  }
+
   if (!values.report) {
     const { criteria, warnings } = loadRequirements(values.requirements, idPattern);
     for (const c of criteria) process.stdout.write(`${c.id}\t${c.manual ? '[manual] ' : ''}${c.group ? `${c.group} / ` : ''}${c.text}\n`);
@@ -62,7 +68,7 @@ function main(): number {
     idPattern,
     outputDir: values.out,
     failOn,
-    minCoverage: values['min-coverage'] !== undefined ? Number(values['min-coverage']) : undefined,
+    minCoverage,
     title: values.title,
   });
   process.stdout.write(`${consoleSummary(run)}\n`);

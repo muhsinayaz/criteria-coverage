@@ -83,7 +83,7 @@ export function buildReport(criteria: Criterion[], tests: TestRecord[], warnings
       failing: count('failing'),
       notRun: count('not-run'),
       untested: count('untested'),
-      coveragePercent: automatable === 0 ? 100 : Math.round((automatedLinked / automatable) * 1000) / 10,
+      coveragePercent: results.length === 0 ? 0 : automatable === 0 ? 100 : Math.round((automatedLinked / automatable) * 1000) / 10,
     },
     criteria: results,
     unknown: [...unknown].map(([id, linked]) => ({ id, tests: linked })).sort((a, b) => a.id.localeCompare(b.id)),
@@ -95,7 +95,9 @@ export function buildReport(criteria: Criterion[], tests: TestRecord[], warnings
 /** Returns the reasons the run should fail, or an empty list. */
 export function gateFailures(report: CoverageReport, failOn: FailOn = 'none', minCoverage?: number): string[] {
   const reasons: string[] = [];
-  const { untested, failing } = report.summary;
+  const { untested, failing, total } = report.summary;
+  // A wrong path or id pattern must not look like full coverage.
+  if (total === 0 && (failOn !== 'none' || minCoverage !== undefined)) return ['no criteria were found'];
   if ((failOn === 'untested' || failOn === 'any') && untested > 0) reasons.push(`${untested} criteria have no test`);
   if ((failOn === 'failing' || failOn === 'any') && failing > 0) reasons.push(`${failing} criteria have a failing test`);
   if (failOn === 'any' && report.unknown.length > 0) reasons.push(`${report.unknown.length} tests reference criteria that do not exist`);

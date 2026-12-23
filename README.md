@@ -22,7 +22,7 @@ and writes the traceability report for you on every run.
 ## Quick start
 
 ```sh
-npm install --save-dev criteria-coverage
+npm install --save-dev github:muhsinayaz/criteria-coverage
 ```
 
 1. Write criteria with an id at the start of the line. Any Markdown list, heading or table works:
@@ -176,7 +176,7 @@ No runtime dependencies. The reporter uses Playwright's public reporter API (`Te
 `outcome()`), so it needs Playwright 1.42 or later. The CSV reader is a small RFC 4180 parser so that semicolon
 files and quoted line breaks from Excel work without a library.
 
-Most of the code was written with Claude Code and reviewed by me.
+Most of the code was written with Claude Code.
 
 ## License
 

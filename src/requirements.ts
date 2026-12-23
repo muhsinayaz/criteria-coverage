@@ -5,7 +5,8 @@ import type { Criterion } from './types.js';
 export const DEFAULT_ID_PATTERN = '[A-Z][A-Z0-9]*-\\d+';
 
 const REQUIREMENT_EXTENSIONS = new Set(['.md', '.markdown', '.csv']);
-const MANUAL_MARKER = /\s*[[(@]manual[\])]?(?=\s|$|[.,;])/i;
+// "(manual)" counts only at the end, because prose such as "field (manual) entry" is common.
+const MANUAL_MARKER = /\s*(?:\[manual\]|@manual|\(manual\)(?=[.,;]?\s*$))(?=\s|$|[.,;])/i;
 
 export interface LoadResult {
   criteria: Criterion[];
@@ -141,7 +142,7 @@ export function parseMarkdownRequirements(content: string, file: string, idPatte
       }
     } else {
       const item = /^(?:[-*+]|\d+[.)])\s+(?:\[[ xX]\]\s+)?(.*)$/.exec(line);
-      body = item ? item[1] : line;
+      body = item?.[1];
     }
     if (body === undefined) return;
 
